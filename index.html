@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OSTİM Teknik Üniversitesi BTO 125 Web Teknolojileri ve Uygulamaları dersi için hazırlanmış, siyanotip blueprint temalı kişisel portfolyo web sitesi — Metehan Efe Aras.">
+  <meta name="author" content="Metehan Efe Aras">
+  <meta name="theme-color" content="#050608">
+  <title>Metehan Efe Aras — Teknik Portfolyo Paftası | BTO 125</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Tipografi: Space Grotesk (başlık), IBM Plex Sans (gövde), IBM Plex Mono (teknik etiketler) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Canlı Teknik Ağ / Parçacık Arka Planı -->
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3 BOYUTLU BLUEPRINT GİRİŞ ANİMASYONU (Saf CSS 3D + JS, sıfır kütüphane) -->
+  <div class="intro-3d" id="intro-3d" role="dialog" aria-label="3 boyutlu açılış animasyonu" aria-hidden="false">
+    <div class="intro-3d__grid" aria-hidden="true"></div>
+
+    <div class="intro-3d__stage" aria-hidden="true">
+      <!-- Dış eksen halkası -->
+      <div class="intro-orbit intro-orbit--outer"></div>
+      <div class="intro-orbit intro-orbit--inner"></div>
+
+      <!-- 3D wireframe küp -->
+      <div class="intro-cube">
+        <div class="intro-cube__face intro-cube__face--front"><span>MEA</span></div>
+        <div class="intro-cube__face intro-cube__face--back"><span>A-01</span></div>
+        <div class="intro-cube__face intro-cube__face--right"><span>BTO</span></div>
+        <div class="intro-cube__face intro-cube__face--left"><span>125</span></div>
+        <div class="intro-cube__face intro-cube__face--top"><span>HTML/CSS</span></div>
+        <div class="intro-cube__face intro-cube__face--bottom"><span>C / JS</span></div>
+        <div class="intro-cube__core"></div>
+      </div>
+    </div>
+
+    <div class="intro-3d__hud">
+      <p class="intro-3d__code" id="intro-status">PAFTA A-01 // BAŞLATILIYOR</p>
+      <p class="intro-3d__name">Metehan Efe Aras</p>
+      <div class="intro-3d__bar" aria-hidden="true">
+        <span class="intro-3d__fill" id="intro-fill"></span>
+      </div>
+      <p class="intro-3d__pct" id="intro-pct">000%</p>
+    </div>
+
+    <button type="button" class="intro-3d__skip" id="intro-skip" data-i18n="intro.skip">
+      Geç [ESC]
+    </button>
+  </div>
+
+  <!-- Klavye kullanıcıları için içeriğe atlama bağlantısı -->
+  <a class="skip-link" href="#ana-icerik" data-i18n="skip">İçeriğe atla</a>
+
+  <!-- Üst okuma ilerleme çizgisi -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ÜST PAFTA ÇUBUĞU (Header & Navigation) -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#baslangic" class="brand" aria-label="Ana sayfaya dön">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 14H22M10 2V22" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="19" cy="5" r="1.8" fill="var(--accent-mark)"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>PAFTA / BTO-125</strong>
+          <small>REV 2027.02</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Ana menü">
+        <ul class="nav-list">
+          <li><a href="#hakkimda" class="nav-link"><span class="nav-idx">01</span> <span data-i18n="nav.about">Hakkımda</span></a></li>
+          <li><a href="#ozgecmis" class="nav-link"><span class="nav-idx">02</span> <span data-i18n="nav.cv">Özgeçmiş</span></a></li>
+          <li><a href="#yetkinlikler" class="nav-link"><span class="nav-idx">03</span> <span data-i18n="nav.skills">Yetkinlikler</span></a></li>
+          <li><a href="#projeler" class="nav-link"><span class="nav-idx">04</span> <span data-i18n="nav.projects">Projeler</span></a></li>
+          <li><a href="#araclar" class="nav-link"><span class="nav-idx">05</span> <span data-i18n="nav.lab">Lab</span></a></li>
+          <li><a href="#iletisim" class="nav-link"><span class="nav-idx">06</span> <span data-i18n="nav.contact">İletişim</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="narrator-btn"
+          id="narrator-btn"
+          aria-pressed="false"
+          aria-label="Görme engelliler için sayfayı sesli anlat (Alt+S)"
+          title="Sesli anlatım (Alt+S)"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="narrator-btn__label" id="narrator-btn-label">Sesli Oku</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn is-active" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">ENG</button>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Açık temaya geç"
+          title="Tema değiştir"
+        >
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <svg class="icon-blueprint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-paper" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-toggle__label" id="theme-label">Açık Tema</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Menüyü aç"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <!-- GİRİŞ / PAFTA KAPAĞI (Hero) -->
+    <section class="hero" id="baslangic" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="drafting-frame hero-grid has-rulers" id="hero-frame">
+          <!-- Büyük arka plan pafta kodu filigranı -->
+          <span class="hero-watermark" aria-hidden="true">A-01</span>
+
+          <!-- Çizim masası ince kılavuz eksenleri (masaüstü fare hareketiyle güncellenir) -->
+          <div class="crosshair-layer" aria-hidden="true">
+            <span class="crosshair-x" id="crosshair-x"></span>
+            <span class="crosshair-y" id="crosshair-y"></span>
+          </div>
+
+          <!-- Köşe hizalama işaretleri (kayıt artıları) -->
+          <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+          <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+          <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+          <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+          <div class="hero-content">
+            <p class="spec-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.tag">KİŞİSEL PORTFOLYO PAFTASI &middot; 2026–2027 GÜZ</span>
+            </p>
+
+            <h1 class="hero-title" id="hero-title">
+              Metehan<br>
+              <span class="hero-title__line">Efe Aras</span>
+            </h1>
+            <div class="title-dimension" aria-hidden="true">
+              <span class="title-dimension__bar"></span>
+              <span class="title-dimension__label">BTO-125 // 260501096</span>
+            </div>
+
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Bilgisayar Programcılığı öğrencisi. HTML, CSS, C ve JavaScript ile sade, mobil uyumlu ve anlaşılır web projeleri geliştiriyorum.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projeler" class="btn btn--primary" data-i18n="hero.ctaProjects">Projeleri İncele</a>
+              <a href="#araclar" class="btn btn--secondary" data-i18n="hero.ctaLab">Lab Araçlarını Dene</a>
+              <a href="assets/Metehan_Efe_Aras_CV.pdf" class="btn btn--ghost" download="Metehan_Efe_Aras_CV.pdf" data-i18n="hero.ctaPdf">&#8595; CV PDF İndir</a>
+            </div>
+
+            <div class="hero-telemetry" aria-label="Pafta teknik bilgileri">
+              <span data-i18n="hero.scale"><strong>ÖLÇEK:</strong> 1:1 WEB</span>
+              <span data-i18n="hero.location"><strong>KONUM:</strong> ANKARA / TR</span>
+              <span class="telemetry-coords" id="cursor-coords" aria-live="off">
+                <strong>İMLEÇ:</strong> X 000 &middot; Y 000
+              </span>
+            </div>
+          </div>
+
+          <!-- Mühendislik Antet Bloğu (Title Block) + İnteraktif 3D Portfolyo Küpü -->
+          <aside class="title-block" aria-label="Teknik künye bloğu">
+            <div class="title-block__visual hero-3d-stage" id="hero-3d-stage" aria-label="Sürükleyerek döndürülebilen 3 boyutlu portfolyo küpü">
+              <div class="hero-3d-orbit" aria-hidden="true"></div>
+              <div class="hero-3d-cube" id="hero-3d-cube" role="img" aria-label="HTML5, CSS3, C, JavaScript, Boks 70 kg ve Hakemlik yüzlerine sahip 3 boyutlu küp">
+                <div class="h-face h-face--front"><strong>HTML5</strong><span data-i18n="cube.frontSub">01 / WEB</span></div>
+                <div class="h-face h-face--back"><strong>CSS3</strong><span data-i18n="cube.backSub">02 / STİL</span></div>
+                <div class="h-face h-face--right"><strong>C</strong><span data-i18n="cube.rightSub">03 / DİL</span></div>
+                <div class="h-face h-face--left"><strong>JS</strong><span data-i18n="cube.leftSub">04 / LAB</span></div>
+                <div class="h-face h-face--top"><strong data-i18n="cube.topTitle">BOKS</strong><span data-i18n="cube.topSub">70 KG</span></div>
+                <div class="h-face h-face--bottom"><strong data-i18n="cube.bottomTitle">HAKEM</strong><span data-i18n="cube.bottomSub">4. YIL</span></div>
+                <div class="h-cube-core" aria-hidden="true"></div>
+              </div>
+              <span class="hero-3d-hint" aria-hidden="true" data-i18n="hero.hint">Sürükle &amp; Döndür &middot; 3D</span>
+            </div>
+
+            <dl class="title-block__meta">
+              <div class="meta-cell meta-cell--full">
+                <dt data-i18n="meta.instLabel">KURUM</dt>
+                <dd data-i18n="meta.instVal">OSTİM Teknik Üniversitesi &middot; BTMYO</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.studentLabel">ÖĞRENCİ</dt>
+                <dd>Metehan Efe Aras</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.idLabel">ÖĞRENCİ NO</dt>
+                <dd>260501096</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.progLabel">PROGRAM</dt>
+                <dd data-i18n="meta.progVal">Bilgisayar Programcılığı</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.courseLabel">DERS KODU</dt>
+                <dd>BTO 125</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.sheetLabel">PAFTA NO</dt>
+                <dd data-i18n="meta.sheetVal">A-01 / PORTFOLYO</dd>
+              </div>
+              <div class="meta-cell">
+                <dt data-i18n="meta.archLabel">MİMARİ</dt>
+                <dd data-i18n="meta.archVal">HTML5 &middot; Saf CSS &middot; JS</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / HAKKIMDA & KOD DIŞI BEN -->
+    <section class="section" id="hakkimda" aria-labelledby="hakkimda-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-code" data-i18n="about.code">01 / GENEL BAKIŞ</p>
+          <h2 class="section-title" id="hakkimda-title" data-i18n="about.title">Hakkımda</h2>
+          <p class="section-desc" data-i18n="about.desc">
+            Teknik profil, eğitim bilgisi ve ekran dışındaki ilgi alanlarım.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="drafting-panel about-bio reveal">
+            <h3 class="panel-title" data-i18n="about.bioTitle">Ben Kimim?</h3>
+            <p data-i18n="about.bio1">
+              Merhaba, ben <strong>Metehan Efe Aras</strong>. OSTİM Teknik Üniversitesi Bilgisayar Programcılığı programında okuyorum. Dönem boyunca <strong>HTML, CSS, C ve JavaScript</strong> üzerinde çalışarak web arayüzleri ve temel programlama mantığını pratiğe döktüm.
+            </p>
+            <p data-i18n="about.bio2">
+              Kod yazmanın dışında en çok <strong>boks</strong> ilgimi çekiyor. Spor ve boksun kazandırdığı disiplin ve odaklanmayı ders çalışmalarıma da yansıtmaya çalışıyorum. Boş zamanlarımda yürümeyi, motosiklet sürmeyi, kitap okumayı ve arkadaşlarımla vakit geçirmeyi seviyorum.
+            </p>
+
+            <!-- İsteğe bağlı: Kendi sıkıştırılmış fotoğrafını (assets/profil.webp) eklemek istersen buraya yerleştirebilirsin -->
+            <div class="about-metrics" aria-label="Kısa profil göstergeleri">
+              <div class="metric-box">
+                <strong>4</strong>
+                <span data-i18n="about.metric1">Aktif Teknoloji</span>
+              </div>
+              <div class="metric-box">
+                <strong>3</strong>
+                <span data-i18n="about.metric2">Çalışan Mini Araç</span>
+              </div>
+              <div class="metric-box">
+                <strong>100%</strong>
+                <span data-i18n="about.metric3">Saf Kod / Sıfır Paket</span>
+              </div>
+            </div>
+          </article>
+
+          <aside class="drafting-panel about-specs reveal" aria-label="Eğitim ve hedef özeti">
+            <h3 class="panel-title" data-i18n="about.summaryTitle">Teknik Özet</h3>
+            <ol class="spec-timeline">
+              <li>
+                <span class="spec-timeline__code" data-i18n="about.tl1Code">EĞİTİM</span>
+                <div>
+                  <strong data-i18n="about.tl1Title">OSTİM Teknik Üniversitesi</strong>
+                  <p data-i18n="about.tl1Desc">Bilişim Teknolojileri MYO &middot; Bilgisayar Programcılığı</p>
+                </div>
+              </li>
+              <li>
+                <span class="spec-timeline__code" data-i18n="about.tl2Code">ODAK</span>
+                <div>
+                  <strong data-i18n="about.tl2Title">HTML, CSS, C ve JavaScript</strong>
+                  <p data-i18n="about.tl2Desc">Web arayüz tasarımı, duyarlı düzenler, DOM etkileşimleri ve C ile algoritma temeli</p>
+                </div>
+              </li>
+              <li>
+                <span class="spec-timeline__code" data-i18n="about.tl3Code">HEDEF</span>
+                <div>
+                  <strong data-i18n="about.tl3Title">Gerçek Projelerle Gelişmek</strong>
+                  <p data-i18n="about.tl3Desc">Ders çalışmalarını GitHub üzerinde düzenli olarak yayınlayıp geliştirmek</p>
+                </div>
+              </li>
+            </ol>
+          </aside>
+        </div>
+
+        <!-- Kod Dışı Ben — Özel blueprint çizgi ikonlu ilgi alanları ızgarası -->
+        <div class="hobbies-block reveal">
+          <div class="subsection-head">
+            <span class="spec-tag" data-i18n="hobby.tag">KOD DIŞI BEN</span>
+            <p class="subsection-sub" data-i18n="hobby.sub">Disiplin, tempo ve denge kazandıran alışkanlıklarım.</p>
+          </div>
+
+          <div class="hobbies-grid">
+            <article class="hobby-card hobby-card--featured">
+              <div class="hobby-card__top">
+                <span class="hobby-code">H-01</span>
+                <svg class="hobby-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 13V9a5 5 0 0 1 10 0v2h3a3 3 0 0 1 3 3v4a7 7 0 0 1-7 7h-4a5 5 0 0 1-5-5v-7Z"/>
+                  <path d="M9 13H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h3"/>
+                  <path d="M10 25h11"/>
+                </svg>
+              </div>
+              <h3 data-i18n="hobby.1Title">Boks</h3>
+              <p data-i18n="hobby.1Desc">Odak, ritim ve dayanıklılık. En çok ilgimi çeken spor.</p>
+            </article>
+
+            <article class="hobby-card">
+              <div class="hobby-card__top">
+                <span class="hobby-code">H-02</span>
+                <svg class="hobby-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="22" r="5"/>
+                  <circle cx="24" cy="22" r="5"/>
+                  <path d="M8 22l5-8h6l5 8"/>
+                  <path d="M18 14l2-5h3"/>
+                  <path d="M13 14h4"/>
+                </svg>
+              </div>
+              <h3 data-i18n="hobby.2Title">Motosiklet</h3>
+              <p data-i18n="hobby.2Desc">Yol hissi, özgürlük ve kafa dağıtmak için sürüşler.</p>
+            </article>
+
+            <article class="hobby-card">
+              <div class="hobby-card__top">
+                <span class="hobby-code">H-03</span>
+                <svg class="hobby-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="17" cy="6" r="2.5"/>
+                  <path d="M11 26l4-8 3 3 2 5"/>
+                  <path d="M13 14l4-3 4 4"/>
+                  <path d="M9 16l4-2"/>
+                </svg>
+              </div>
+              <h3 data-i18n="hobby.3Title">Yürüyüş &amp; Spor</h3>
+              <p data-i18n="hobby.3Desc">Günlük tempo ve zihni tazeleyen açık hava yürüyüşleri.</p>
+            </article>
+
+            <article class="hobby-card">
+              <div class="hobby-card__top">
+                <span class="hobby-code">H-04</span>
+                <svg class="hobby-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 7h7a3 3 0 0 1 3 3v15a2.5 2.5 0 0 0-2.5-2.5H6V7Z"/>
+                  <path d="M26 7h-7a3 3 0 0 0-3 3v15a2.5 2.5 0 0 1 2.5-2.5H26V7Z"/>
+                </svg>
+              </div>
+              <h3 data-i18n="hobby.4Title">Kitap Okuma</h3>
+              <p data-i18n="hobby.4Desc">Farklı bakış açıları kazandıran sakin okuma saatleri.</p>
+            </article>
+
+            <article class="hobby-card">
+              <div class="hobby-card__top">
+                <span class="hobby-code">H-05</span>
+                <svg class="hobby-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="3.5"/>
+                  <circle cx="22" cy="12" r="3"/>
+                  <path d="M5 24a6 6 0 0 1 12 0"/>
+                  <path d="M18 24a5 5 0 0 1 9 0"/>
+                </svg>
+              </div>
+              <h3 data-i18n="hobby.5Title">Arkadaşlarla Vakit</h3>
+              <p data-i18n="hobby.5Desc">İyi sohbet, paylaşım ve ekip enerjisi her zaman öncelikli.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / ÖZGEÇMİŞ -->
+    <section class="section section--tinted" id="ozgecmis" aria-labelledby="ozgecmis-title">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="section-code" data-i18n="cv.code">02 / HAYAT ÇİZGİSİ &amp; DENEYİM</p>
+            <h2 class="section-title" id="ozgecmis-title" data-i18n="cv.title">Özgeçmiş</h2>
+            <p class="section-desc" data-i18n="cv.desc">
+              Hatay İskenderun'dan Ankara'ya uzanan şehir yolculuğum, erken iş deneyimlerim, spor ve hakemlik geçmişim ile yazılım kariyer hedefim.
+            </p>
+          </div>
+          <a href="assets/Metehan_Efe_Aras_CV.pdf" class="btn btn--primary cv-pdf-btn" download="Metehan_Efe_Aras_CV.pdf" data-i18n="cv.downloadPdf">
+            &#8595; Özgeçmiş PDF İndir
+          </a>
+        </div>
+
+        <!-- Özet Künye & Boks Dereceleri -->
+        <div class="cv-top-grid reveal">
+          <article class="drafting-panel cv-summary-card">
+            <h3 class="panel-title" data-i18n="cv.factsTitle">Kişisel Künye</h3>
+            <dl class="cv-facts">
+              <div>
+                <dt data-i18n="cv.f1Label">DOĞUM</dt>
+                <dd data-i18n="cv.f1Val">24 Nisan 2007 &middot; Hatay / İskenderun</dd>
+              </div>
+              <div>
+                <dt data-i18n="cv.f2Label">AİLE</dt>
+                <dd data-i18n="cv.f2Val">7 kişilik ailenin 3. çocuğu (2 abla, 2 kardeş)</dd>
+              </div>
+              <div>
+                <dt data-i18n="cv.f3Label">İKAMET</dt>
+                <dd data-i18n="cv.f3Val">Çankaya / Ankara</dd>
+              </div>
+              <div>
+                <dt data-i18n="cv.f4Label">AKTİF GÖREV</dt>
+                <dd data-i18n="cv.f4Val">Voleybol &amp; Futbol Hakemi (4. yıl)</dd>
+              </div>
+            </dl>
+          </article>
+
+          <aside class="drafting-panel cv-awards-card" aria-label="Boks başarıları">
+            <h3 class="panel-title" data-i18n="cv.awardsTitle">Dereceler &amp; Aktif Spor</h3>
+            <div class="award-list">
+              <div class="award-stamp">
+                <span class="award-year">2023</span>
+                <div>
+                  <strong data-i18n="cv.a1Title">Türkiye 5.'liği</strong>
+                  <span data-i18n="cv.a1Sub">Voleybol</span>
+                </div>
+              </div>
+              <div class="award-stamp">
+                <span class="award-year">2024</span>
+                <div>
+                  <strong data-i18n="cv.a2Title">Ankara 2.'liği</strong>
+                  <span data-i18n="cv.a2Sub">Boks &middot; 70 kg sıklet</span>
+                </div>
+              </div>
+              <div class="award-stamp">
+                <span class="award-year">2025</span>
+                <div>
+                  <strong data-i18n="cv.a3Title">Ankara 3.'lüğü</strong>
+                  <span data-i18n="cv.a3Sub">Boks &middot; 70 kg sıklet</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Yaşanılan Şehirler Rotası (Blueprint Route Diagram) -->
+        <div class="drafting-panel city-route reveal" aria-label="Yaşadığım şehirler">
+          <div class="city-route__head">
+            <span class="spec-tag" data-i18n="cv.routeTag">ŞEHİR ROTASI (07 ŞEHİR)</span>
+            <p class="city-route__note" data-i18n="cv.routeNote">Babamın memuriyeti sebebiyle bebekliğimden bugüne yaşadığım şehirler:</p>
+          </div>
+          <ol class="city-track">
+            <li><span>01</span><strong>Hatay</strong></li>
+            <li><span>02</span><strong>Mardin</strong></li>
+            <li><span>03</span><strong>Tunceli</strong></li>
+            <li><span>04</span><strong>İstanbul</strong></li>
+            <li><span>05</span><strong data-i18n="cv.city5">Kıbrıs</strong></li>
+            <li><span>06</span><strong>Kayseri</strong></li>
+            <li class="is-current"><span>07</span><strong>Ankara</strong></li>
+          </ol>
+        </div>
+
+        <!-- Kronolojik Yaşam ve Deneyim Zaman Çizelgesi -->
+        <ol class="cv-timeline reveal" aria-label="Kronolojik özgeçmiş">
+          <li class="cv-item">
+            <div class="cv-item__time">
+              <span class="cv-age">2007</span>
+              <span class="cv-tag" data-i18n="cv.t1Tag">BAŞLANGIÇ</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t1Title">İskenderun'da Doğan Hikâye</h3>
+              <p data-i18n="cv.t1Body">
+                24 Nisan 2007'de Hatay'ın İskenderun ilçesinde dünyaya geldim. 7 kişilik bir ailenin 3. çocuğuyum; 2 ablam ve 2 kardeşim var. Babamın memuriyeti nedeniyle farklı kültür ve şehirlerde büyümek, küçük yaşta uyum sağlamayı ve insan ilişkilerini öğrenmemi sağladı.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t2Age">12 YAŞ</span>
+              <span class="cv-tag" data-i18n="cv.t2Tag">KAYSERİ</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t2Title">İlk İş Tecrübesi — Sanayi (4 Ay)</h3>
+              <p data-i18n="cv.t2Body">
+                Kayseri'de yaşadığımız dönemde ortaokulda notlarım düşünce babam sorumluluk kazanmam için beni sanayiye verdi. Kış günü <strong>-10 &deg;C</strong> soğukta 4 ay boyunca çalıştım. İşe yatkınlık kazandığımı gören babam, işi sevdiğimi düşünerek beni yeniden okula yazdırdı. Bu süreç hayatı ve emeğin değerini erken yaşta öğretmiş oldu.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t3Age">14 YAŞ</span>
+              <span class="cv-tag" data-i18n="cv.t3Tag">2,5 YIL</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t3Title">Düğün Salonu &amp; Tesis Garsonluğu</h3>
+              <p data-i18n="cv.t3Body">
+                Aileme yük olmamak için 14 yaşında çalışmaya başladım. Sabah kahvaltısından akşam ızgarasına, düğün organizasyonlarından at binişi etkinliklerine kadar uzanan oldukça yoğun ve kapsamlı bir işletmede tam <strong>2,5 yıl</strong> garsonluk yaptım. Tempo ve müşteri iletişimi becerimi burada geliştirdim. Voleybol kariyerimde ise <strong>2023 yılında Türkiye 5.'liği</strong> dahil çeşitli dereceler elde ettim.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t4Age">15 YAŞ</span>
+              <span class="cv-tag" data-i18n="cv.t4Tag">FUTBOL</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t4Title">Kayserispor Altyapısı</h3>
+              <p data-i18n="cv.t4Body">
+                Voleyboldan sonra futbola ilgi duydum ve 15 yaşında <strong>Kayserispor altyapısında</strong> forma giydim. Yaşadığım sakatlık nedeniyle futbolu aktif olarak bırakmak zorunda kaldım; ancak sahalardan kopmamak için ilerleyen dönemde hakemliğe yöneldim.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t5Age">16 YAŞ</span>
+              <span class="cv-tag" data-i18n="cv.t5Tag">4. YILINDA</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t5Title">Voleybol &amp; Futbol Hakemliği (Ankara)</h3>
+              <p data-i18n="cv.t5Body">
+                Babamın tayiniyle Ankara'ya taşındık. Çocukluktan gelen voleybol geçmişim ve aynı zamanda voleybol hakemi olan babamdan esinlenerek 16 yaşında <strong>voleybol hakemi</strong> oldum. Ankara'daki yoğun maç sayısı terfi almamda ve gelişmemde büyük rol oynadı; şu an hakemlikte <strong>4. yılıma</strong> giriyorum. Bunun yanında <strong>futbol hakemliği</strong> de yaparak iki branşı birden aktif olarak sürdürüyorum.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item is-highlight">
+            <div class="cv-item__time">
+              <span class="cv-age">2024–2025</span>
+              <span class="cv-tag" data-i18n="cv.t6Tag">BOKS · 70 KG</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t6Title">Boks Kariyeri ve Ankara Dereceleri</h3>
+              <p data-i18n="cv.t6Body">
+                Küçüklüğümden beri dövüş sporlarına olan ilgimle futbolu bırakıp boksa başladım. Kısa sürede önemli ilerleme kaydederek <strong>70 kg sıklette 2024 yılında Ankara 2.'si</strong> ve <strong>2025 yılında Ankara 3.'sü</strong> oldum. Üniversite nedeniyle eskisi kadar yoğun ilgilenemesem de antrenmanlarıma devam ediyorum.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item is-now">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t7Age">BUGÜN</span>
+              <span class="cv-tag" data-i18n="cv.t7Tag">HEDEF</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t7Title">OSTİM Teknik Üniversitesi — Bilgisayar Programcılığı</h3>
+              <p data-i18n="cv.t7Body">
+                Aktif olarak <strong>Bilgisayar Programcılığı</strong> öğrenimime devam ediyor; HTML, CSS, C ve JavaScript becerilerimi geliştiriyorum. Bundan sonraki kariyer hedefimi tamamen okuduğum alan olan yazılım ve web geliştirme üzerine kuruyorum.
+              </p>
+            </article>
+          </li>
+
+          <li class="cv-item is-future">
+            <div class="cv-item__time">
+              <span class="cv-age" data-i18n="cv.t8Age">GELECEK</span>
+              <span class="cv-tag" data-i18n="cv.t8Tag">PLAN</span>
+            </div>
+            <article class="drafting-panel cv-item__body">
+              <h3 data-i18n="cv.t8Title">Staj ve Büyük Kurum Hedefleri</h3>
+              <p data-i18n="cv.t8Body">
+                Öncelikli planım, güçlü bir şirkette verimli bir <strong>staj</strong> yaparak gerçek proje ve ekip deneyimi kazanmak. Uzun vadede ise kendimi yazılım ve teknoloji alanında geliştirerek Türkiye'nin önde gelen savunma ve sanayi kuruluşlarında görev almak istiyorum.
+              </p>
+              <div class="target-firms" aria-label="Hedef kurumlar">
+                <span class="tag">ROKETSAN</span>
+                <span class="tag">ASELSAN</span>
+                <span class="tag">HAVELSAN</span>
+                <span class="tag">TUSAŞ</span>
+                <span class="tag">TÜPRAŞ</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 03 / YETKİNLİKLER -->
+    <section class="section" id="yetkinlikler" aria-labelledby="yetkinlikler-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-code" data-i18n="skills.code">03 / TEKNİK ŞARTNAME</p>
+          <h2 class="section-title" id="yetkinlikler-title" data-i18n="skills.title">Yetkinlikler</h2>
+          <p class="section-desc" data-i18n="skills.desc">
+            Dönem boyunca aktif olarak kullandığım web teknolojileri, geliştirme araçları ve çalışma seviyeleri.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="drafting-panel skill-card reveal">
+            <header class="skill-card__head">
+              <span class="skill-card__num">S-01</span>
+              <h3 data-i18n="skills.c1Title">Arayüz &amp; İşaretleme</h3>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.html">Semantik HTML5</span>
+                  <span class="skill-level" data-i18n="lvl.good">İyi</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Semantik HTML5 seviyesi yüzde 85">
+                  <span class="spec-bar__fill" data-level="85"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.css">CSS3 (Flexbox &amp; Grid)</span>
+                  <span class="skill-level" data-i18n="lvl.good">İyi</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="CSS3 seviyesi yüzde 80">
+                  <span class="spec-bar__fill" data-level="80"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.resp">Duyarlı (Responsive) Tasarım</span>
+                  <span class="skill-level" data-i18n="lvl.dev">Gelişiyor</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Duyarlı tasarım seviyesi yüzde 75">
+                  <span class="spec-bar__fill" data-level="75"></span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="drafting-panel skill-card reveal">
+            <header class="skill-card__head">
+              <span class="skill-card__num">S-02</span>
+              <h3 data-i18n="skills.c2Title">Programlama &amp; Etkileşim</h3>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.c">C Programlama Dili</span>
+                  <span class="skill-level" data-i18n="lvl.mid">Orta</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="C Programlama seviyesi yüzde 72">
+                  <span class="spec-bar__fill" data-level="72"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.js">JavaScript (ES6+ Temelleri)</span>
+                  <span class="skill-level" data-i18n="lvl.mid">Orta</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="JavaScript seviyesi yüzde 70">
+                  <span class="spec-bar__fill" data-level="70"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.dom">DOM &amp; Olay Yönetimi</span>
+                  <span class="skill-level" data-i18n="lvl.dev">Gelişiyor</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="DOM ve olay yönetimi seviyesi yüzde 65">
+                  <span class="spec-bar__fill" data-level="65"></span>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="drafting-panel skill-card reveal">
+            <header class="skill-card__head">
+              <span class="skill-card__num">S-03</span>
+              <h3 data-i18n="skills.c3Title">Araçlar &amp; Yayın</h3>
+            </header>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.git">Git &amp; GitHub Pages</span>
+                  <span class="skill-level" data-i18n="lvl.mid">Orta</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Git ve GitHub Pages seviyesi yüzde 75">
+                  <span class="spec-bar__fill" data-level="75"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.vscode">VS Code &amp; Tarayıcı DevTools</span>
+                  <span class="skill-level" data-i18n="lvl.good">İyi</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="VS Code ve DevTools seviyesi yüzde 80">
+                  <span class="spec-bar__fill" data-level="80"></span>
+                </div>
+              </li>
+              <li class="skill-item">
+                <div class="skill-item__row">
+                  <span data-i18n="skills.a11y">Web Erişilebilirliği &amp; Temel SEO</span>
+                  <span class="skill-level" data-i18n="lvl.dev">Gelişiyor</span>
+                </div>
+                <div class="spec-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Erişilebilirlik ve temel SEO seviyesi yüzde 60">
+                  <span class="spec-bar__fill" data-level="60"></span>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / PROJELER -->
+    <section class="section section--tinted" id="projeler" aria-labelledby="projeler-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-code" data-i18n="proj.code">04 / ÇİZİM &amp; PROJE ARŞİVİ</p>
+          <h2 class="section-title" id="projeler-title" data-i18n="proj.title">Projeler</h2>
+          <p class="section-desc" data-i18n="proj.desc">
+            Kartların üzerine gelerek teknik kesit görünümünü inceleyebilir, kategoriye göre filtreleyebilir ve detay paftasını açabilirsin.
+          </p>
+        </div>
+
+        <div class="toolbar reveal" role="region" aria-label="Proje filtreleme kontrolleri">
+          <div class="filter-group" role="group" aria-label="Proje kategorileri">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="proj.fAll">Tümü</button>
+            <button type="button" class="filter-btn" data-filter="html-css" aria-pressed="false">HTML &amp; CSS</button>
+            <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+            <button type="button" class="filter-btn" data-filter="c" aria-pressed="false" data-i18n="proj.fC">C Dili</button>
+            <button type="button" class="filter-btn" data-filter="games" aria-pressed="false" data-i18n="proj.fGames">Oyunlar</button>
+          </div>
+
+          <div class="toolbar-right">
+            <span class="result-count" id="result-count" aria-live="polite">7 / 7 kayıt</span>
+            <div class="view-switch" role="group" aria-label="Görünüm düzeni">
+              <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true" title="Kart görünümü" data-i18n="proj.vGrid">
+                Kart
+              </button>
+              <button type="button" class="view-btn" data-view="list" aria-pressed="false" title="Teknik liste görünümü" data-i18n="proj.vList">
+                Liste
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="projects-container is-grid" id="projects-container" aria-live="polite"></div>
+
+        <!-- PROJELER İÇİNDE OYNANABİLİR 2 MİNİ OYUN -->
+        <div class="games-section reveal" id="oyunlar">
+          <div class="subsection-head">
+            <span class="spec-tag" data-i18n="games.tag">OYNAYABİLİRSİN · 02 MİNİ OYUN</span>
+            <p class="subsection-sub" data-i18n="games.sub">İndirme yok, doğrudan tarayıcıda tek tıkla oyna.</p>
+          </div>
+
+          <div class="games-grid">
+            <!-- GAME-01: Boks Refleks Testi -->
+            <article class="drafting-panel game-card" id="game-reflex-card" aria-labelledby="reflex-heading">
+              <header class="lab-card__head">
+                <div>
+                  <span class="skill-card__num" data-i18n="reflex.tag">GAME-01 // REFLEKS</span>
+                  <h3 id="reflex-heading" data-i18n="reflex.title">Boks Refleks Testi</h3>
+                </div>
+                <span class="lab-badge" id="reflex-best">Rekor: 0</span>
+              </header>
+
+              <p class="lab-desc" data-i18n="reflex.desc">
+                20 saniye boyunca yanan turuncu hedefe en hızlı şekilde tıkla veya dokun!
+              </p>
+
+              <div class="game-stats">
+                <div class="game-stat">
+                  <span data-i18n="reflex.time">Süre</span>
+                  <strong id="reflex-time">20s</strong>
+                </div>
+                <div class="game-stat">
+                  <span data-i18n="reflex.score">Skor</span>
+                  <strong id="reflex-score">0</strong>
+                </div>
+                <div class="game-stat">
+                  <span data-i18n="reflex.avg">Ort. Tepki</span>
+                  <strong id="reflex-avg">—</strong>
+                </div>
+              </div>
+
+              <div class="reflex-grid" id="reflex-grid" role="group" aria-label="Boks refleks hedef ızgarası">
+                <button type="button" class="reflex-cell" data-idx="0" aria-label="Hedef 1"></button>
+                <button type="button" class="reflex-cell" data-idx="1" aria-label="Hedef 2"></button>
+                <button type="button" class="reflex-cell" data-idx="2" aria-label="Hedef 3"></button>
+                <button type="button" class="reflex-cell" data-idx="3" aria-label="Hedef 4"></button>
+                <button type="button" class="reflex-cell" data-idx="4" aria-label="Hedef 5"></button>
+                <button type="button" class="reflex-cell" data-idx="5" aria-label="Hedef 6"></button>
+                <button type="button" class="reflex-cell" data-idx="6" aria-label="Hedef 7"></button>
+                <button type="button" class="reflex-cell" data-idx="7" aria-label="Hedef 8"></button>
+                <button type="button" class="reflex-cell" data-idx="8" aria-label="Hedef 9"></button>
+              </div>
+
+              <div class="game-actions">
+                <button type="button" class="btn btn--primary" id="reflex-start-btn">Başlat</button>
+                <span class="game-status" id="reflex-status" aria-live="polite">Hazır mısın?</span>
+              </div>
+            </article>
+
+            <!-- GAME-02: XOX (Tic-Tac-Toe) -->
+            <article class="drafting-panel game-card" id="game-xox-card" aria-labelledby="xox-heading">
+              <header class="lab-card__head">
+                <div>
+                  <span class="skill-card__num" data-i18n="xox.tag">GAME-02 // STRATEJİ</span>
+                  <h3 id="xox-heading" data-i18n="xox.title">XOX (Tic-Tac-Toe)</h3>
+                </div>
+                <div class="ref-mode-switch" role="group" aria-label="XOX oyun modu">
+                  <button type="button" class="xox-mode-btn is-active" data-mode="ai" aria-pressed="true" data-i18n="xox.ai">Bilgisayara Karşı</button>
+                  <button type="button" class="xox-mode-btn" data-mode="pvp" aria-pressed="false" data-i18n="xox.pvp">2 Kişilik</button>
+                </div>
+              </header>
+
+              <p class="lab-desc" id="xox-turn" aria-live="polite">
+                Sıra: X
+              </p>
+
+              <div class="game-stats">
+                <div class="game-stat">
+                  <span>X</span>
+                  <strong id="xox-score-x">0</strong>
+                </div>
+                <div class="game-stat">
+                  <span data-i18n="xox.draw">Berabere</span>
+                  <strong id="xox-score-d">0</strong>
+                </div>
+                <div class="game-stat">
+                  <span>O</span>
+                  <strong id="xox-score-o">0</strong>
+                </div>
+              </div>
+
+              <div class="xox-grid" id="xox-grid" role="group" aria-label="XOX oyun tahtası">
+                <button type="button" class="xox-cell" data-idx="0" aria-label="Kare 1"></button>
+                <button type="button" class="xox-cell" data-idx="1" aria-label="Kare 2"></button>
+                <button type="button" class="xox-cell" data-idx="2" aria-label="Kare 3"></button>
+                <button type="button" class="xox-cell" data-idx="3" aria-label="Kare 4"></button>
+                <button type="button" class="xox-cell" data-idx="4" aria-label="Kare 5"></button>
+                <button type="button" class="xox-cell" data-idx="5" aria-label="Kare 6"></button>
+                <button type="button" class="xox-cell" data-idx="6" aria-label="Kare 7"></button>
+                <button type="button" class="xox-cell" data-idx="7" aria-label="Kare 8"></button>
+                <button type="button" class="xox-cell" data-idx="8" aria-label="Kare 9"></button>
+              </div>
+
+              <div class="game-actions">
+                <button type="button" class="btn btn--primary" id="xox-restart-btn" data-i18n="xox.restart">Yeniden Oyna</button>
+                <button type="button" class="btn btn--ghost" id="xox-reset-scores-btn" data-i18n="xox.resetScores">Skoru Sıfırla</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / ETKİLEŞİMLİ LABORATUVAR (Gerçek çalışan mini araçlar) -->
+    <section class="section" id="araclar" aria-labelledby="araclar-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-code" data-i18n="lab.code">05 / ETKİLEŞİMLİ LABORATUVAR</p>
+          <h2 class="section-title" id="araclar-title" data-i18n="lab.title">Çalışan Mini Araçlar</h2>
+          <p class="section-desc" data-i18n="lab.desc">
+            Sadece statik kart göstermek yerine doğrudan tarayıcıda çalışan, ilgi alanlarıma ve blueprint temasına özel üç JavaScript aracı.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- LAB-01: Boks Raunt Zamanlayıcısı -->
+          <article class="drafting-panel lab-card reveal" id="boks-timer-card" aria-labelledby="timer-heading">
+            <header class="lab-card__head">
+              <div>
+                <span class="skill-card__num" data-i18n="lab.t1Tag">LAB-01 // İLGİ ALANI</span>
+                <h3 id="timer-heading" data-i18n="lab.t1Title">Boks Raunt Zamanlayıcısı</h3>
+              </div>
+              <button type="button" class="sound-toggle" id="timer-sound-btn" aria-pressed="true" title="Raunt geçiş gong sesi">
+                Ses: Açık
+              </button>
+            </header>
+
+            <div class="timer-presets" role="group" aria-label="Antrenman süresi seçimi">
+              <button type="button" class="preset-btn is-active" data-work="180" data-rest="60">3:00 / 1:00</button>
+              <button type="button" class="preset-btn" data-work="120" data-rest="45">2:00 / 0:45</button>
+              <button type="button" class="preset-btn" data-work="30" data-rest="15">0:30 / 0:15</button>
+            </div>
+
+            <div class="timer-dial-wrap">
+              <svg class="timer-dial" viewBox="0 0 180 180" aria-hidden="true">
+                <circle class="timer-track" cx="90" cy="90" r="78"/>
+                <circle class="timer-ring" id="timer-ring" cx="90" cy="90" r="78"/>
+              </svg>
+              <div class="timer-readout">
+                <span class="timer-phase" id="timer-phase">HAZIR</span>
+                <strong class="timer-clock" id="timer-clock">03:00</strong>
+                <span class="timer-round" id="timer-round">RAUNT 1 / 3</span>
+              </div>
+            </div>
+
+            <div class="timer-rounds-row">
+              <span data-i18n="lab.t1Rounds">Toplam Raunt:</span>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="rounds-dec" aria-label="Raunt sayısını azalt">&minus;</button>
+                <span id="rounds-total">3</span>
+                <button type="button" class="stepper-btn" id="rounds-inc" aria-label="Raunt sayısını artır">+</button>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn--primary" id="timer-start-btn">Başlat</button>
+              <button type="button" class="btn btn--secondary" id="timer-skip-btn" data-i18n="lab.t1Skip">Fazı Geç</button>
+              <button type="button" class="btn btn--ghost" id="timer-reset-btn" data-i18n="lab.t1Reset">Sıfırla</button>
+            </div>
+          </article>
+
+          <!-- LAB-02: Blueprint px ↔ rem Hesaplayıcı -->
+          <article class="drafting-panel lab-card reveal" id="unit-calc-card" aria-labelledby="calc-heading">
+            <header class="lab-card__head">
+              <div>
+                <span class="skill-card__num" data-i18n="lab.t2Tag">LAB-02 // CSS ARACI</span>
+                <h3 id="calc-heading" data-i18n="lab.t2Title">px &harr; rem Hesaplayıcı</h3>
+              </div>
+              <span class="lab-badge" data-i18n="lab.t2Badge">CANLI</span>
+            </header>
+
+            <p class="lab-desc" data-i18n="lab.t2Desc">
+              Duyarlı tipografi ve boşluk hesaplarken kullandığım anlık birim çevirici. İki alandan birini değiştirmen yeterli.
+            </p>
+
+            <div class="calc-base-row">
+              <label for="calc-base" data-i18n="lab.t2Base">Temel Font Boyutu (root px):</label>
+              <input type="number" id="calc-base" min="8" max="32" step="1" value="16">
+            </div>
+
+            <div class="calc-pair">
+              <div class="form-field">
+                <label for="calc-px" data-i18n="lab.t2Px">Piksel (px)</label>
+                <input type="number" id="calc-px" step="any" value="24">
+              </div>
+              <span class="calc-arrow" aria-hidden="true">&harr;</span>
+              <div class="form-field">
+                <label for="calc-rem">Rem</label>
+                <input type="number" id="calc-rem" step="any" value="1.5">
+              </div>
+            </div>
+
+            <div class="preset-chips" role="group" aria-label="Hızlı piksel değerleri">
+              <button type="button" class="chip-btn" data-px="12">12px</button>
+              <button type="button" class="chip-btn" data-px="14">14px</button>
+              <button type="button" class="chip-btn" data-px="16">16px</button>
+              <button type="button" class="chip-btn is-active" data-px="24">24px</button>
+              <button type="button" class="chip-btn" data-px="32">32px</button>
+              <button type="button" class="chip-btn" data-px="48">48px</button>
+            </div>
+
+            <div class="calc-preview">
+              <div class="calc-preview__bar" aria-hidden="true">
+                <span id="calc-preview-fill"></span>
+              </div>
+              <div class="calc-preview__code">
+                <code id="calc-css-output">font-size: 1.5rem; /* 24px */</code>
+                <button type="button" class="copy-btn" id="calc-copy-btn" data-i18n="lab.t2Copy">Kopyala</button>
+              </div>
+              <span class="copy-feedback" id="calc-copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+
+          <!-- LAB-03: Hakem Skorboard & Maç Takip Paneli (Voleybol & Futbol) -->
+          <article class="drafting-panel lab-card lab-card--wide reveal" id="referee-board-card" aria-labelledby="ref-heading">
+            <header class="lab-card__head">
+              <div>
+                <span class="skill-card__num" data-i18n="ref.tag">LAB-03 // HAKEMLİK</span>
+                <h3 id="ref-heading" data-i18n="ref.title">Hakem Skorboard &amp; Maç Paneli</h3>
+              </div>
+              <div class="ref-mode-switch" role="group" aria-label="Spor branşı seçimi">
+                <button type="button" class="ref-mode-btn is-active" data-sport="volleyball" aria-pressed="true" data-i18n="ref.vb">Voleybol</button>
+                <button type="button" class="ref-mode-btn" data-sport="football" aria-pressed="false" data-i18n="ref.fb">Futbol</button>
+              </div>
+            </header>
+
+            <div class="ref-top-strip">
+              <div class="ref-status-info">
+                <span class="ref-set-badge" id="ref-period-badge">SET 1</span>
+                <span class="ref-rule-note" id="ref-rule-note">25 sayı · en az 2 fark</span>
+              </div>
+
+              <!-- Futbol Kronometresi -->
+              <div class="ref-clock-group" id="ref-clock-group" hidden>
+                <strong class="ref-clock" id="ref-clock">00:00</strong>
+                <button type="button" class="chip-btn" id="ref-clock-toggle">Başlat</button>
+                <button type="button" class="chip-btn" id="ref-clock-reset">Sıfırla</button>
+              </div>
+
+              <div class="ref-actions-top">
+                <button type="button" class="btn btn--secondary btn--sm" id="ref-end-set-btn" data-i18n="ref.endSet">Seti Bitir</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="ref-reset-btn" data-i18n="ref.reset">Maçı Sıfırla</button>
+              </div>
+            </div>
+
+            <div class="ref-scoreboard">
+              <!-- Takım A -->
+              <div class="ref-team" data-team="A">
+                <div class="ref-team__head">
+                  <input type="text" class="ref-team-input" id="ref-name-a" value="Takım A" maxlength="20" aria-label="Takım A adı">
+                  <span class="ref-sets-won" id="ref-sets-a">SET: 0</span>
+                </div>
+                <strong class="ref-score" id="ref-score-a">0</strong>
+                <div class="ref-score-btns">
+                  <button type="button" class="btn btn--primary btn--sm" id="ref-add-a">+1</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="ref-sub-a">&minus;1</button>
+                </div>
+                <div class="ref-extras">
+                  <button type="button" class="chip-btn ref-vb-only" id="ref-to-a">Mola: 0/2</button>
+                  <button type="button" class="chip-btn ref-card-btn ref-card-btn--yellow ref-fb-only" id="ref-y-a" hidden>Sarı: 0</button>
+                  <button type="button" class="chip-btn ref-card-btn ref-card-btn--red ref-fb-only" id="ref-r-a" hidden>Kırmızı: 0</button>
+                </div>
+              </div>
+
+              <div class="ref-divider" aria-hidden="true">
+                <span>VS</span>
+              </div>
+
+              <!-- Takım B -->
+              <div class="ref-team" data-team="B">
+                <div class="ref-team__head">
+                  <input type="text" class="ref-team-input" id="ref-name-b" value="Takım B" maxlength="20" aria-label="Takım B adı">
+                  <span class="ref-sets-won" id="ref-sets-b">SET: 0</span>
+                </div>
+                <strong class="ref-score" id="ref-score-b">0</strong>
+                <div class="ref-score-btns">
+                  <button type="button" class="btn btn--primary btn--sm" id="ref-add-b">+1</button>
+                  <button type="button" class="btn btn--ghost btn--sm" id="ref-sub-b">&minus;1</button>
+                </div>
+                <div class="ref-extras">
+                  <button type="button" class="chip-btn ref-vb-only" id="ref-to-b">Mola: 0/2</button>
+                  <button type="button" class="chip-btn ref-card-btn ref-card-btn--yellow ref-fb-only" id="ref-y-b" hidden>Sarı: 0</button>
+                  <button type="button" class="chip-btn ref-card-btn ref-card-btn--red ref-fb-only" id="ref-r-b" hidden>Kırmızı: 0</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ref-log-wrap">
+              <div class="ref-log-head">
+                <span class="spec-tag" data-i18n="ref.logTitle">MAÇ KAYITLARI</span>
+                <span class="ref-set-history" id="ref-set-history"></span>
+              </div>
+              <ul class="ref-log" id="ref-log" aria-live="polite">
+                <li class="ref-log__empty">Henüz maç olayı kaydedilmedi.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / İLETİŞİM -->
+    <section class="section section--tinted" id="iletisim" aria-labelledby="iletisim-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-code" data-i18n="contact.code">06 / BAĞLANTI BİLGİLERİ</p>
+          <h2 class="section-title" id="iletisim-title" data-i18n="contact.title">İletişim</h2>
+          <p class="section-desc" data-i18n="contact.desc">
+            Projeler, iş birliği veya geri bildirim için doğrudan e-posta gönderebilir ya da aşağıdaki formu kullanabilirsin.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="drafting-panel contact-info reveal" aria-label="Doğrudan iletişim kanalları">
+            <h3 class="panel-title" data-i18n="contact.infoTitle">Erişim Kanalları</h3>
+
+            <div class="contact-item">
+              <span class="contact-item__label" data-i18n="contact.emailLabel">E-POSTA</span>
+              <div class="contact-copy-row">
+                <a href="mailto:metehanefearas@gmail.com" class="contact-link" id="email-text">
+                  metehanefearas@gmail.com
+                </a>
+                <button type="button" class="copy-btn" id="copy-email-btn" aria-label="E-posta adresini panoya kopyala" data-i18n="contact.copyBtn">
+                  Kopyala
+                </button>
+              </div>
+              <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label" data-i18n="contact.phoneLabel">TELEFON</span>
+              <a href="tel:+905525169824" class="contact-link">
+                0552 516 98 24
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">GITHUB</span>
+              <a href="https://github.com/metehanefearas-design" class="contact-link" target="_blank" rel="noopener noreferrer">
+                github.com/metehanefearas-design &#8599;
+              </a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label" data-i18n="contact.locLabel">KONUM</span>
+              <p class="contact-plain" data-i18n="contact.locVal">Çankaya / Ankara, Türkiye</p>
+            </div>
+
+            <p class="contact-note" data-i18n="contact.note">
+              Not: Bu site statik bir GitHub Pages yayınıdır. Form doğrulaması istemci tarafında çalışır ve onay sonrası e-posta uygulamanızı hazır içerikle açma seçeneği sunar.
+            </p>
+          </aside>
+
+          <div class="drafting-panel contact-form-panel reveal">
+            <h3 class="panel-title" data-i18n="contact.formTitle">Mesaj Taslağı Oluştur</h3>
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="sender-name" data-i18n="contact.nameLabel">Ad Soyad <span class="req">*</span></label>
+                  <input type="text" id="sender-name" name="name" placeholder="Örn. Deniz Yılmaz" autocomplete="name" required>
+                  <span class="field-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="sender-email" data-i18n="contact.emailFieldLabel">E-posta <span class="req">*</span></label>
+                  <input type="email" id="sender-email" name="email" placeholder="ornek@alanadi.com" autocomplete="email" required>
+                  <span class="field-error" id="error-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="sender-subject" data-i18n="contact.subjLabel">Konu <span class="req">*</span></label>
+                <input type="text" id="sender-subject" name="subject" placeholder="Örn. BTO 125 proje hakkında" required>
+                <span class="field-error" id="error-subject" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <div class="label-row">
+                  <label for="sender-message" data-i18n="contact.msgLabel">Mesaj <span class="req">*</span></label>
+                  <span class="char-counter" id="char-counter">0 / 500</span>
+                </div>
+                <textarea id="sender-message" name="message" rows="5" maxlength="500" placeholder="Kısa mesajını buraya yazabilirsin..." required></textarea>
+                <span class="field-error" id="error-message" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary" data-i18n="contact.submitBtn">Mesajı Doğrula &amp; Hazırla</button>
+                <button type="reset" class="btn btn--ghost" data-i18n="contact.resetBtn">Temizle</button>
+              </div>
+
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALT PAFTA ŞERİDİ (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span data-i18n="footer.sheet"><strong>PAFTA:</strong> A-01 / BTO 125</span>
+        <span>&copy; <span id="current-year">2027</span> Metehan Efe Aras</span>
+      </div>
+      <div class="footer-actions">
+        <a href="assets/Metehan_Efe_Aras_CV.pdf" class="footer-link-btn" download="Metehan_Efe_Aras_CV.pdf" data-i18n="footer.pdf">&#8595; CV PDF</a>
+        <button type="button" class="footer-link-btn" id="replay-intro-btn" data-i18n="footer.replay">3D Giriş</button>
+        <button type="button" class="footer-link-btn" id="print-btn" data-i18n="footer.print">Yazdır / PDF</button>
+        <a href="#baslangic" class="footer-link-btn" data-i18n="footer.top">&#8593; Başa Dön</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJE DETAY MODALI -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet drafting-frame">
+      <span class="crop-mark crop-mark--tl" aria-hidden="true"></span>
+      <span class="crop-mark crop-mark--tr" aria-hidden="true"></span>
+      <span class="crop-mark crop-mark--bl" aria-hidden="true"></span>
+      <span class="crop-mark crop-mark--br" aria-hidden="true"></span>
+
+      <header class="modal-header">
+        <div>
+          <p class="spec-tag" id="modal-code">PRJ-01 &middot; 2026</p>
+          <h3 id="modal-title">Proje Başlığı</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Detay penceresini kapat">
+          &times;
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <div class="modal-visual" id="modal-visual" aria-hidden="true"></div>
+        <p class="modal-summary" id="modal-summary"></p>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal.points">Öne Çıkan Teknik Noktalar</h4>
+          <ul class="modal-points" id="modal-points"></ul>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modal.tech">Kullanılan Teknolojiler</h4>
+          <div class="modal-tags" id="modal-tags"></div>
+        </div>
+      </div>
+
+      <footer class="modal-footer" id="modal-footer">
+        <span class="modal-note" id="modal-note" hidden></span>
+        <a href="#" class="btn btn--secondary" id="modal-repo" target="_blank" rel="noopener noreferrer" data-i18n="modal.repo">GitHub Deposu</a>
+        <a href="#" class="btn btn--primary" id="modal-demo" target="_blank" rel="noopener noreferrer">Canlı Önizleme</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- SESLİ ANLATIM KONTROL ÇUBUĞU (Görme engelliler için erişilebilir sesli tur) -->
+  <div class="narrator-bar" id="narrator-bar" role="region" aria-label="Sesli anlatım kontrolleri" hidden>
+    <div class="narrator-bar__progress" aria-hidden="true">
+      <span id="narrator-fill"></span>
+    </div>
+    <div class="container narrator-bar__inner">
+      <div class="narrator-bar__info">
+        <span class="narrator-dot" aria-hidden="true"></span>
+        <span class="narrator-chapter" id="narrator-chapter" aria-live="polite">1 / 7 · Giriş ve 3D Küp</span>
+      </div>
+      <div class="narrator-bar__controls">
+        <button type="button" class="nb-btn" id="narrator-prev" aria-label="Önceki bölüm">&#9664;</button>
+        <button type="button" class="nb-btn nb-btn--main" id="narrator-toggle" aria-label="Duraklat">Duraklat</button>
+        <button type="button" class="nb-btn" id="narrator-next" aria-label="Sonraki bölüm">&#9654;</button>
+        <select class="nb-rate" id="narrator-rate" aria-label="Okuma hızı">
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <button type="button" class="nb-btn nb-btn--close" id="narrator-stop" aria-label="Kapat">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/narrator.js" defer></script>
+</body>
+</html>
