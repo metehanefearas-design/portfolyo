@@ -1,0 +1,14 @@
+BTO 125 - WEB TEKNOLOJİLERİ VE UYGULAMALARI FİNAL TESLİM BAĞLANTILARI
+====================================================================
+
+Öğrenci Adı Soyadı : Metehan Efe Aras
+Öğrenci Numarası   : 260501096
+Teslim Arşivi Adı  : Metehan_Efe_Aras_260501096_BTO125_Final.zip
+
+Canlı GitHub Pages Adresi:
+https://metehanefearas-design.github.io/portfolyo/
+
+Herkese Açık GitHub Depo Bağlantısı:
+https://github.com/metehanefearas-design/portfolyo
+
+NOT: Bu iki bağlantıyı OSTİM Cluss LMS teslim notuna da birebir yapıştırmayı unutmayın.
